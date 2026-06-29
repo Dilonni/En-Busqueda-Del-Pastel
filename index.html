@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En búsqueda del pastel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas ocupará todo el fondo -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Superpuesta -->
+        <div id="ui-layer">
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="hud-top">
+                    <div id="level-text" class="hud-item primary-text">NIVEL 1</div>
+                    <div id="coin-text" class="hud-item secondary-text">Cristales: 0/3</div>
+                </div>
+            </div>
+
+            <!-- Pantalla de Inicio Premium -->
+            <div id="start-screen" class="screen overlay-screen active">
+                <div class="title-container">
+                    <h1 class="main-title">En búsqueda del pastel</h1>
+                    <p class="subtitle">Pixel Art Premium Edition</p>
+                </div>
+                <button class="retro-btn start-btn" onclick="startGame()">DAR INICIO</button>
+            </div>
+
+            <!-- Pantalla de Victoria Holográfica -->
+            <div id="win-screen" class="screen hidden holographic-panel">
+                <div class="victory-content">
+                    <div class="victory-icons">🎉 🎂 🎉</div>
+                    <h1 class="victory-title glow-text">¡Felicidades eres un ganador!</h1>
+                    <p class="victory-subtitle">Feliz cumpleaños de parte de tu amigo Dylonni</p>
+                    <button class="retro-btn pink-btn" onclick="restartGame()">JUGAR DE NUEVO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js?v=15"></script>
+</body>
+</html>

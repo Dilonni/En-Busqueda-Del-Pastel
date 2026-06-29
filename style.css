@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+    overflow: hidden;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated; /* Crucial for retro look */
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass to canvas if needed */
+}
+
+/* --- HUD --- */
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+.hud-item {
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+.primary-text {
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.secondary-text {
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+/* --- SCREENS --- */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto; /* Catch clicks */
+}
+
+.screen.hidden, .hidden {
+    display: none !important;
+}
+
+/* --- START SCREEN --- */
+#start-screen {
+    /* No solid background, lets the canvas show through! */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.title-container {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.main-title {
+    font-size: 48px;
+    color: #fbbf24;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.5), 4px 4px 0 #b45309, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    animation: neon-pulse 2s infinite alternate;
+}
+
+@keyframes neon-pulse {
+    0% { text-shadow: 0 0 10px rgba(251, 191, 36, 0.5), 4px 4px 0 #b45309, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000; }
+    100% { text-shadow: 0 0 30px rgba(251, 191, 36, 1), 0 0 50px rgba(251, 191, 36, 0.8), 4px 4px 0 #b45309, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000; }
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #38bdf8;
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 2px;
+}
+
+/* --- BUTTONS --- */
+.retro-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    padding: 20px 40px;
+    border: 4px solid #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    box-shadow: 6px 6px 0 #000;
+}
+
+.retro-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.start-btn {
+    background-color: #22c55e;
+    color: white;
+    border-color: #bbf7d0;
+    animation: btn-pulse 1.5s infinite alternate;
+}
+.start-btn:hover { background-color: #16a34a; transform: scale(1.1); }
+
+@keyframes btn-pulse {
+    0% { box-shadow: 0 0 10px #22c55e, 6px 6px 0 #000; }
+    100% { box-shadow: 0 0 30px #4ade80, 0 0 50px #22c55e, 6px 6px 0 #000; }
+}
+
+.pink-btn {
+    background-color: #ec4899;
+    color: white;
+    border-color: #fbcfe8;
+}
+.pink-btn:hover { background-color: #db2777; }
+
+
+/* --- WIN SCREEN --- */
+.holographic-panel {
+    background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(192, 132, 252, 0.5);
+    box-shadow: inset 0 0 50px rgba(168, 85, 247, 0.2);
+}
+
+.victory-content {
+    background: rgba(15, 23, 42, 0.6);
+    border: 4px solid #a855f7;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 30px #a855f7;
+    border-radius: 10px;
+}
+
+.victory-icons {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.victory-title {
+    font-size: 28px;
+    color: #fdf4ff;
+    margin-bottom: 20px;
+}
+
+.glow-text {
+    text-shadow: 0 0 10px #c084fc, 0 0 20px #a855f7, 0 0 30px #9333ea, 2px 2px 0 #000;
+}
+
+.victory-subtitle {
+    font-size: 14px;
+    color: #e9d5ff;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
